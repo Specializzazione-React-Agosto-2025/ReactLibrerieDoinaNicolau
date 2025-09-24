@@ -1,12 +1,17 @@
+import { useContext } from "react";
 import { useForm } from "react-hook-form";
+import { Navigate, useLoaderData } from "react-router-dom";
+import UserContext from "../contexts/UserContext"; 
 
 export default function Register() {
   const { register, handleSubmit, formState: { errors } } = useForm();
+   const {user, sing_in} = useContext(UserContext);
 
-  const print_data = (data) => console.log(data);
+  const print_data = (data) => sing_in(data);
 
   return (
     <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
+      {user && <Navigate to ={'/'}/>}
       <h2 className="text-2xl text-black font-bold mb-4">Register</h2>
       <form
         className="flex flex-col text-black space-y-4"
